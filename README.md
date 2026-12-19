@@ -15,6 +15,8 @@ Version 1.2.2 requires WordPress 6.0+ and PHP 8.0+.
 5. Under **Behavior**, check **Enable persistent object cache drop-in** and save. PHP needs write access to the local `wp-content` directory. Back up any existing third-party drop-in before considering replacement.
 6. Reload the page. Confirm **Active engine** shows Redis or Memcached. If it shows **None**, check the connection test and the notices before retrying installation under **Actions**.
 
+![WordPress cache settings showing Redis active and both PHP extensions available](docs/screenshots/cache-settings.png)
+
 ## Cache behavior
 
 - **Auto** tries Redis first, then Memcached, when installing or updating the drop-in. If both connections fail, it reports an error and leaves the existing file unchanged. After recovery, use **Actions → Install object cache drop-in** to retry with the saved settings.
