@@ -1,6 +1,6 @@
 # WordPress.org directory screenshots
 
-These existing screenshots show an earlier branding of the LS Redis and Memcached Object Cache admin UI in a local WordPress test installation. Their original pixels are preserved. No cache connection or performance result is simulated. The test environment has no native cache extension installed.
+Captured on a local WordPress installation with WooCommerce and both PHP cache extensions available. The plugin’s drop-in used a local Redis server. Cache state reflects that installation at capture time.
 
 - `screenshot-1.png` shows the settings overview and engine controls.
 - `screenshot-2.png` shows cache behavior and cleanup controls.

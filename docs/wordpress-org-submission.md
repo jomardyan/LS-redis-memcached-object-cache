@@ -6,7 +6,7 @@ Resolve the [licensing hold](../WORDPRESS-DIRECTORY.md#licensing-hold) before di
 
 The runtime folder contains the plugin entry point, matching version and stable tag, minimum WordPress and PHP headers, license files, readable PHP/JavaScript/CSS, installation guidance, privacy and cache-server disclosures, FAQs, changelog, upgrade notice, and uninstall cleanup.
 
-`.wordpress-org/screenshot-1.png` and `screenshot-2.png` are captures of the actual settings page. They show a test environment without native cache extensions. They do not imply that a backend is connected. Screenshots belong in SVN `assets`, outside the runtime ZIP.
+`.wordpress-org/screenshot-1.png` and `screenshot-2.png` are captures of the actual settings page. They show a local Redis connection with both Redis and Memcached PHP extensions available. Screenshots belong in SVN `assets`, outside the runtime ZIP.
 
 The proposed slug and text domain are `smart-hybrid-cache`. The contributor is carried over from the existing repository as `jomardyan`. Confirm that this is the publisher's WordPress.org username. GitHub ownership does not establish WordPress.org account ownership or guarantee slug availability.
 

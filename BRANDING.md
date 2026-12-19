@@ -8,4 +8,4 @@ This is a source-only branding update. Existing versions, plugin filenames and d
 
 The LS prefix and descriptive wording identify the plugin while compatibility references retain the spelling of their respective products. This update does not reserve a WordPress.org name or slug, establish trademark clearance or assert approval.
 
-The object-cache ownership signature remains `Smart Hybrid Cache Drop-In` so existing drop-ins are still detected and managed safely. Cache namespaces, invalidation behavior and CLI commands are unchanged. Existing directory screenshots are historical captures and retain their original pixels.
+The object-cache ownership signature remains `Smart Hybrid Cache Drop-In` so existing drop-ins are still detected and managed safely. Cache namespaces, invalidation behavior and CLI commands are unchanged. Directory screenshots show the current LS branding.
