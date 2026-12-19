@@ -36,7 +36,7 @@ class Smart_Hybrid_Cache_Admin {
 			return; }
 		add_options_page(
 			esc_html__( 'LS Redis and Memcached Object Cache', 'smart-hybrid-cache' ),
-			esc_html__( 'LS Redis and Memcached Object Cache', 'smart-hybrid-cache' ),
+			'<span class="dashicons dashicons-database" aria-hidden="true" style="font-size:1.15em;width:1em;height:1em;vertical-align:-0.15em"></span> ' . esc_html__( 'LS Redis and Memcached Object Cache', 'smart-hybrid-cache' ),
 			'manage_options',
 			$this->page,
 			array( $this, 'render' )
