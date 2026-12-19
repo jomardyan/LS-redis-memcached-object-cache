@@ -86,8 +86,13 @@ class Smart_Hybrid_Cache_Dropin_Installer {
 		$config  = array_intersect_key( $options, array_flip( $keys ) );
 		if ( 'auto' === $config['engine'] ) {
 			// Pick once. An outage must not expose stale data in a secondary store.
-			$redis            = new Smart_Hybrid_Cache_Redis_Client();
-			$config['engine'] = $redis->connect( $options ) ? 'redis' : 'memcached';
+			if ( ( new Smart_Hybrid_Cache_Redis_Client() )->connect( $options ) ) {
+				$config['engine'] = 'redis';
+			} elseif ( ( new Smart_Hybrid_Cache_Memcached_Client() )->connect( $options ) ) {
+				$config['engine'] = 'memcached';
+			} else {
+				return new WP_Error( 'no_available_backend', __( 'Auto could not connect to Redis or Memcached. The drop-in was left unchanged. Test the saved connections and retry installation from Actions.', 'smart-hybrid-cache' ) );
+			}
 		}
 		$config['plugin_file'] = SMART_HYBRID_CACHE_PATH . 'smart-hybrid-cache.php';
 		// Every settings change starts a fresh namespace, including disable/enable.

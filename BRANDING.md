@@ -2,9 +2,7 @@
 
 Canonical plugin display name: **LS Redis and Memcached Object Cache**.
 
-Current repository: https://github.com/jomardyan/Lolisoft-Smart-Hybryd-Cache-Redis-and-memcached
-
-Proposed GitHub repository name: `LS-redis-memcached-object-cache`. The owner will apply any repository rename manually. No repository URL is changed by this source update.
+Current repository: https://github.com/jomardyan/LS-redis-memcached-object-cache
 
 This is a source-only branding update. Existing versions, plugin filenames and directories, text domains, classes/namespaces, options and database identifiers, hooks, REST/AJAX endpoints, licensing IDs and update URLs retain their existing identities. Install updates over the existing plugin directory. Public labels use the canonical name; changing a display name does not create a new installed plugin.
 

@@ -29,7 +29,7 @@ VERSIONED_ZIP = $(BUILD_DIR)/smart-hybrid-cache-$(VERSION).zip
 .PHONY: help all install dev check-deps version lint lint-php test validate set-version package build build-versioned release ci clean tree security
 
 help: ## Show commands; defaults never install, build, bump or deploy
-	@echo "Lolisoft-Smart-Hybryd-Cache-Redis-and-memcached - local development commands"
+	@echo "LS Redis and Memcached Object Cache - local development commands"
 	@echo "  all                     Compatibility alias for a validated build"
 	@echo "  install                 Verify PHP runtime (plugin has no Composer runtime dependencies)"
 	@echo "  dev                     Serve an existing local WordPress site on loopback; set WP_PATH"

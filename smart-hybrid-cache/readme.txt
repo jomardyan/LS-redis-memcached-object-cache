@@ -28,7 +28,7 @@ Features include
 * Connection read/write/delete tests, scoped flushing, event logs, and redacted diagnostics export.
 * WordPress Site Health information and WP-CLI administration commands.
 
-Auto selects one backend when the drop-in is installed or settings are saved. It does not switch between Redis and Memcached during an outage, because a secondary backend can contain stale values. Save settings to select a backend again. Restoring a backend after an outage may require a cache flush if WordPress data changed while it was unavailable.
+Auto selects one backend when the drop-in is installed or settings are saved. It does not switch between Redis and Memcached during an outage, because a secondary backend can contain stale values. If neither backend is reachable, the existing drop-in is left unchanged. To retry, choose Install object cache drop-in on the Actions tab. Restoring a backend after an outage may require a cache flush if WordPress data changed while it was unavailable.
 
 WordPress handles normal object invalidation. The optional full flush on post updates is disabled by default. Enabling it schedules one installation-wide flush at the end of a request that changes posts. Theme and plugin update flushes are configurable.
 
@@ -42,7 +42,7 @@ Diagnostics redact the Redis password. They can still contain hostnames, filesys
 
 = Source and support =
 
-Source code, build instructions, issue tracking, and contribution guidance are available at https://github.com/jomardyan/Lolisoft-Smart-Hybryd-Cache-Redis-and-memcached . All runtime PHP, JavaScript, and CSS is included as readable source. No paid service is required.
+Source code, build instructions, issue tracking, and contribution guidance are available at https://github.com/jomardyan/LS-redis-memcached-object-cache . All runtime PHP, JavaScript, and CSS is included as readable source. No paid service is required.
 
 == Installation ==
 
@@ -64,7 +64,7 @@ No. A cache server and the corresponding PHP extension must already be installed
 
 = What happens when the server is unavailable? =
 
-WordPress continues using this drop-in's request-local cache. Persistent values are unavailable until the configured backend recovers. Save settings to reselect Auto, or choose a specific engine. Flush after recovery if data changed during the outage.
+WordPress continues using this drop-in's request-local cache. Persistent values are unavailable until the configured backend recovers. Use the Actions tab to reinstall the drop-in and reselect Auto, or choose a specific engine. Flush after recovery if data changed during the outage.
 
 = Does flushing affect other sites or applications? =
 
@@ -140,7 +140,7 @@ Update the owned drop-in from the plugin settings. The cache namespace changes a
 
 Copyright (c) 2026 Hayk Jomardyan - Lolisoft. Existing contributor and third-party license notices remain applicable.
 
-Public source, build tools and development instructions: https://github.com/jomardyan/Lolisoft-Smart-Hybryd-Cache-Redis-and-memcached
+Public source, build tools and development instructions: https://github.com/jomardyan/LS-redis-memcached-object-cache
 Run python tools/package-wordpress.py from the repository root for the reproducible upload ZIP. The package includes runtime PHP/assets and license notices; Composer/Node development tools are not required on the WordPress server.
 
 == Licensing hold ==

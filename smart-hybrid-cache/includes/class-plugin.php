@@ -41,16 +41,19 @@ class Smart_Hybrid_Cache_Plugin {
 		if ( $old === $new ) {
 			return;
 		}
+		self::sync_dropin( $value );
+		Smart_Hybrid_Cache_Logger::log( 'settings_updated', __( 'Settings updated.', 'smart-hybrid-cache' ) );
+	}
+
+	/** Reconcile the file with saved intent, including retries after failed removals. */
+	private static function sync_dropin( array $options ): void {
 		$result = true;
-		if ( ! empty( $value['enable_dropin'] ) ) {
-			$result = Smart_Hybrid_Cache_Dropin_Installer::install( false, $value );
-		} elseif ( ! empty( $old_value['enable_dropin'] ) && Smart_Hybrid_Cache_Dropin_Installer::is_owned() ) {
-			$result = Smart_Hybrid_Cache_Dropin_Installer::remove();
+		if ( ! empty( $options['enable_dropin'] ) ) {
+			$result = Smart_Hybrid_Cache_Dropin_Installer::install( false, $options );
 		} elseif ( Smart_Hybrid_Cache_Dropin_Installer::is_owned() ) {
-			$result = Smart_Hybrid_Cache_Dropin_Installer::install( false, $value );
+			$result = Smart_Hybrid_Cache_Dropin_Installer::remove();
 		}
 		self::report_result( $result );
-		Smart_Hybrid_Cache_Logger::log( 'settings_updated', __( 'Settings updated.', 'smart-hybrid-cache' ) );
 	}
 
 	public static function settings_added( string $option, mixed $value ): void {
@@ -97,7 +100,7 @@ class Smart_Hybrid_Cache_Plugin {
 			return;
 		}
 		if ( SMART_HYBRID_CACHE_VERSION !== Smart_Hybrid_Cache_Diagnostics::dropin_version() ) {
-			self::report_result( Smart_Hybrid_Cache_Dropin_Installer::install() );
+			self::sync_dropin( Smart_Hybrid_Cache_Settings::get_options() );
 		}
 	}
 
@@ -108,7 +111,7 @@ class Smart_Hybrid_Cache_Plugin {
 		Smart_Hybrid_Cache_Settings::ensure_defaults();
 		$options = Smart_Hybrid_Cache_Settings::get_options();
 		if ( ! empty( $options['enable_dropin'] ) || Smart_Hybrid_Cache_Dropin_Installer::is_owned() ) {
-			self::report_result( Smart_Hybrid_Cache_Dropin_Installer::install() );
+			self::sync_dropin( $options );
 		}
 	}
 

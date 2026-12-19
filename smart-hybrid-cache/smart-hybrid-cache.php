@@ -3,13 +3,13 @@
  * Copyright (c) 2026 Hayk Jomardyan - Lolisoft.
  *
  * Plugin Name: LS Redis and Memcached Object Cache
- * Plugin URI:  https://github.com/jomardyan/Lolisoft-Smart-Hybryd-Cache-Redis-and-memcached
+ * Plugin URI:  https://github.com/jomardyan/LS-redis-memcached-object-cache
  * Description: Persistent WordPress object caching with Redis or Memcached, safe fallbacks, admin controls, and WP-CLI support.
  * Version:     1.2.2
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author:      Smart Hybrid Cache Contributors
- * Author URI:  https://github.com/jomardyan/Lolisoft-Smart-Hybryd-Cache-Redis-and-memcached
+ * Author URI:  https://github.com/jomardyan/LS-redis-memcached-object-cache
  * License:     GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: smart-hybrid-cache

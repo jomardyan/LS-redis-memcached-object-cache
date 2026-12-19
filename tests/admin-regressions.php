@@ -30,6 +30,7 @@ $GLOBALS['shc_blog_stack'] = array();
 $GLOBALS['shc_multisite'] = false;
 $GLOBALS['shc_writes'] = 0;
 $GLOBALS['shc_fail_write'] = false;
+$GLOBALS['shc_fail_delete'] = false;
 $GLOBALS['shc_fail_option'] = '';
 function is_multisite() { return $GLOBALS['shc_multisite']; }
 function get_current_blog_id() { return $GLOBALS['shc_blog']; }
@@ -94,7 +95,7 @@ class WP_Filesystem_Direct {
 		++$GLOBALS['shc_writes'];
 		$result = file_put_contents( $path, $value ); chmod( $path, $mode ); return false !== $result;
 	}
-	public function delete( $path ) { return ! file_exists( $path ) || unlink( $path ); }
+	public function delete( $path ) { return ! file_exists( $path ) || ( ! $GLOBALS['shc_fail_delete'] && unlink( $path ) ); }
 }
 class WP_Error {
 	public function __construct( private string $code, private string $message ) {}
@@ -144,6 +145,31 @@ shc_same( true, str_contains( $notice, 'Unable to write the configured drop-in' 
 $GLOBALS['shc_fail_write'] = false;
 Smart_Hybrid_Cache_Plugin::set_dropin_enabled( true );
 shc_same( false, Smart_Hybrid_Cache_Settings::get_shared_option( 'smart_hybrid_cache_dropin_error' ), 'Successful retry clears stale error' );
+
+// A failed removal leaves the disabled setting saved. Later updates must never
+// rewrite that file as an active cache, even when the selected engine is Redis.
+$target = Smart_Hybrid_Cache_Dropin_Installer::target();
+Smart_Hybrid_Cache_Settings::update_options( array( 'engine' => 'redis' ) );
+$GLOBALS['shc_fail_delete'] = true;
+Smart_Hybrid_Cache_Settings::update_options( array( 'enable_dropin' => false ) );
+shc_same( true, file_exists( $target ), 'Failed removal leaves the file in place' );
+shc_same( false, Smart_Hybrid_Cache_Settings::get_options()['enable_dropin'], 'Disable intent is persisted' );
+$GLOBALS['shc_fail_delete'] = false;
+Smart_Hybrid_Cache_Settings::update_options( array( 'default_ttl' => 60 ) );
+shc_same( false, file_exists( $target ), 'Later settings save retries removal of a disabled drop-in' );
+shc_same( false, Smart_Hybrid_Cache_Settings::get_shared_option( 'smart_hybrid_cache_dropin_error' ), 'Successful removal clears error' );
+Smart_Hybrid_Cache_Dropin_Installer::install();
+Smart_Hybrid_Cache_Plugin::activate();
+shc_same( false, file_exists( $target ), 'Activation reconciles stale owned file with disabled setting' );
+
+// Auto must preserve a previously installed drop-in if neither server is reachable.
+Smart_Hybrid_Cache_Settings::update_options( array( 'engine' => 'disabled', 'enable_dropin' => true ) );
+$before = file_get_contents( $target );
+$offline = array_merge( Smart_Hybrid_Cache_Settings::get_options(), array( 'engine' => 'auto', 'redis_port' => 1, 'memcached_port' => 1 ) );
+$result = Smart_Hybrid_Cache_Dropin_Installer::install( false, $offline );
+shc_same( true, is_wp_error( $result ), 'Auto reports both servers unreachable' );
+shc_same( 'no_available_backend', $result->get_error_code(), 'Auto failure identifies the missing backend' );
+shc_same( $before, file_get_contents( $target ), 'Failed Auto selection does not replace the previous file' );
 
 // Invalid payloads and literal passwords must not silently corrupt settings.
 $before = Smart_Hybrid_Cache_Settings::get_options();
@@ -223,6 +249,7 @@ shc_same( false, get_option( SMART_HYBRID_CACHE_OPTION ), 'Network activation av
 restore_current_blog();
 
 // Drop-in ownership and interrupted writes preserve other cache providers.
+Smart_Hybrid_Cache_Settings::update_options( array( 'engine' => 'disabled' ) );
 $target = Smart_Hybrid_Cache_Dropin_Installer::target();
 file_put_contents( $target, '<?php /* Another cache */' );
 $result = Smart_Hybrid_Cache_Plugin::set_dropin_enabled( true );

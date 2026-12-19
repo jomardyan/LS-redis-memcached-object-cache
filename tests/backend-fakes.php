@@ -24,7 +24,7 @@ class SHC_Fake_Store {
 	}
 	public function delete( $key ) { $found = false !== $this->read( $key ); unset( self::$values[ $key ] ); return $found; }
 }
-class Redis extends SHC_Fake_Store {
+class SHC_Fake_Redis extends SHC_Fake_Store {
 	public const OPT_SERIALIZER = 1, SERIALIZER_NONE = 0, OPT_PREFIX = 2;
 	private ?array $queue = null;
 	public function connect( ...$args ) { return true; }
@@ -44,7 +44,7 @@ class Redis extends SHC_Fake_Store {
 	public function exec() { $queue = $this->queue; $this->queue = null; return array_map( fn( $args ) => $this->set( ...$args ), $queue ); }
 	public function discard() { if ( in_array( 'discard', self::$fail_operations, true ) ) { throw new RuntimeException( 'DISCARD without MULTI' ); } $this->queue = null; return true; }
 }
-class Memcached extends SHC_Fake_Store {
+class SHC_Fake_Memcached extends SHC_Fake_Store {
 	public const OPT_CONNECT_TIMEOUT = 1, OPT_POLL_TIMEOUT = 2, OPT_RECV_TIMEOUT = 3, OPT_SEND_TIMEOUT = 4, GET_EXTENDED = 5;
 	public const RES_SUCCESS = 0, RES_NOTFOUND = 16, RES_NOTSTORED = 14, RES_DATA_EXISTS = 12, RES_E2BIG = 37, RES_CONNECTION_FAILURE = 3;
 	private int $result_code = self::RES_SUCCESS;
@@ -85,4 +85,12 @@ class Memcached extends SHC_Fake_Store {
 		if ( ( self::$values[ $key ][2] ?? null ) !== $cas ) { $this->result_code = self::RES_DATA_EXISTS; return false; }
 		return $this->set( $key, $value, $ttl );
 	}
+}
+
+// A host can provide either native extension independently.
+if ( ! class_exists( 'Redis' ) ) {
+	class_alias( SHC_Fake_Redis::class, 'Redis' );
+}
+if ( ! class_exists( 'Memcached' ) ) {
+	class_alias( SHC_Fake_Memcached::class, 'Memcached' );
 }

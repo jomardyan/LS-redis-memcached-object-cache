@@ -1,8 +1,10 @@
 # WordPress.org submission
 
+Resolve the [licensing hold](../WORDPRESS-DIRECTORY.md#licensing-hold) before distribution or submission.
+
 ## Prepared repository content
 
-The runtime folder contains the plugin entry point, matching version and stable tag, minimum WordPress and PHP headers, GPL license, readable PHP/JavaScript/CSS, installation guidance, privacy and cache-server disclosures, FAQs, changelog, upgrade notice, and uninstall cleanup.
+The runtime folder contains the plugin entry point, matching version and stable tag, minimum WordPress and PHP headers, license files, readable PHP/JavaScript/CSS, installation guidance, privacy and cache-server disclosures, FAQs, changelog, upgrade notice, and uninstall cleanup.
 
 `.wordpress-org/screenshot-1.png` and `screenshot-2.png` are captures of the actual settings page. They show a test environment without native cache extensions. They do not imply that a backend is connected. Screenshots belong in SVN `assets`, outside the runtime ZIP.
 
@@ -21,7 +23,7 @@ The proposed slug and text domain are `smart-hybrid-cache`. The contributor is c
 
 Sign in to the publisher's WordPress.org account, open the plugin submission page, and upload `build/smart-hybrid-cache.zip`. Confirm the requested declarations personally. This work prepares the repository and ZIP. It does not submit a plugin, accept account declarations, reserve a slug, or guarantee approval.
 
-After approval, WordPress provides an SVN repository. Copy runtime files into `trunk`, copy screenshots into top-level `assets`, and copy the same runtime files into `tags/1.2.1`. Keep the stable tag aligned with that version. Inspect the SVN diff and commit a complete release. Do not upload this GitHub repository wholesale.
+After approval, WordPress provides an SVN repository. Copy runtime files into `trunk`, copy screenshots into top-level `assets`, and copy the same runtime files into `tags/<stable-version>`. Keep the stable tag aligned with that version. Inspect the SVN diff and commit a complete release. Do not upload this GitHub repository wholesale.
 
 If the approved slug differs, align the directory name, main filename where appropriate, text domain, build scripts, readme, documentation, and workflows before release. Brand banners and icons are optional and may be added later with confirmed license rights.
 

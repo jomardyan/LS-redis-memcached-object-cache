@@ -699,7 +699,7 @@ sudo firewall-cmd --reload</code></pre>
 <table class="widefat striped">
 <thead><tr><th><?php esc_html_e( 'Setting', 'smart-hybrid-cache' ); ?></th><th><?php esc_html_e( 'Recommended Value', 'smart-hybrid-cache' ); ?></th><th><?php esc_html_e( 'Notes', 'smart-hybrid-cache' ); ?></th></tr></thead>
 <tbody>
-<tr><td><?php esc_html_e( 'Cache Engine', 'smart-hybrid-cache' ); ?></td><td>Auto</td><td><?php esc_html_e( 'Selects an available engine when the drop-in is installed. Save settings to select again.', 'smart-hybrid-cache' ); ?></td></tr>
+<tr><td><?php esc_html_e( 'Cache Engine', 'smart-hybrid-cache' ); ?></td><td>Auto</td><td><?php esc_html_e( 'Tries Redis, then Memcached. Reinstall the drop-in from Actions to retry with saved settings.', 'smart-hybrid-cache' ); ?></td></tr>
 <tr><td><?php esc_html_e( 'Default TTL', 'smart-hybrid-cache' ); ?></td><td>3600</td><td><?php esc_html_e( 'One hour; adjust based on content update frequency.', 'smart-hybrid-cache' ); ?></td></tr>
 <tr><td><?php esc_html_e( 'Key Prefix', 'smart-hybrid-cache' ); ?></td><td>shc_</td><td><?php esc_html_e( 'Prevents key collisions in shared environments.', 'smart-hybrid-cache' ); ?></td></tr>
 <tr><td><?php esc_html_e( 'Flush on Post Update', 'smart-hybrid-cache' ); ?></td><td><?php esc_html_e( 'Enabled', 'smart-hybrid-cache' ); ?></td><td><?php esc_html_e( 'Ensures content freshness after edits.', 'smart-hybrid-cache' ); ?></td></tr>
