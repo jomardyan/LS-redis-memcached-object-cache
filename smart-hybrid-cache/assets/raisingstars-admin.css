@@ -1,4 +1,4 @@
-/* RaisingStars admin v1.0.0 | GPL-2.0-or-later | jomardyan/RaisingStars/design-system
+/* RaisingStars admin v1.1.0 | GPL-2.0-or-later | jomardyan/RaisingStars/design-system
  * Apply rsa-suite only to the plugin's own page wrapper. */
 .rsa-suite {
 	--rsa-forest: #12382f;
@@ -176,4 +176,18 @@
 	.rsa-suite .button {
 		height: auto;
 	}
+}
+
+/* Decorative local glyph. Keep native page-specific artwork when supplied. */
+.rsa-suite h1:not(:has(.dashicons, svg, img, [class*="__icon"]))::before {
+	content: "";
+	display: inline-block;
+	flex: 0 0 auto;
+	inline-size: 1em;
+	block-size: 1em;
+	margin-inline-end: 0.35em;
+	vertical-align: -0.13em;
+	background-color: var(--rsa-lime);
+	-webkit-mask: url("raisingstars-icon.svg") center / contain no-repeat;
+	mask: url("raisingstars-icon.svg") center / contain no-repeat;
 }
