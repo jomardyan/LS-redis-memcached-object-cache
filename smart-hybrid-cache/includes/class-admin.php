@@ -47,7 +47,8 @@ class Smart_Hybrid_Cache_Admin {
 		if ( 'settings_page_' . $this->page !== $hook ) {
 			return;
 		}
-		wp_enqueue_style( 'smart-hybrid-cache-admin', SMART_HYBRID_CACHE_URL . 'assets/admin.css', array(), SMART_HYBRID_CACHE_VERSION );
+		wp_enqueue_style( 'smart-hybrid-cache-raisingstars', SMART_HYBRID_CACHE_URL . 'assets/raisingstars-admin.css', array(), (string) filemtime( SMART_HYBRID_CACHE_PATH . 'assets/raisingstars-admin.css' ) );
+		wp_enqueue_style( 'smart-hybrid-cache-admin', SMART_HYBRID_CACHE_URL . 'assets/admin.css', array( 'smart-hybrid-cache-raisingstars' ), (string) filemtime( SMART_HYBRID_CACHE_PATH . 'assets/admin.css' ) );
 		wp_enqueue_script( 'smart-hybrid-cache-admin', SMART_HYBRID_CACHE_URL . 'assets/admin.js', array(), SMART_HYBRID_CACHE_VERSION, true );
 	}
 
@@ -162,14 +163,15 @@ class Smart_Hybrid_Cache_Admin {
 		$options = Smart_Hybrid_Cache_Settings::get_options();
 		$status  = Smart_Hybrid_Cache_Health_Check::get_status( $this->manager );
 		?>
-<div class="wrap smart-hybrid-cache">
-<div class="shc-hero">
+<div class="wrap smart-hybrid-cache rsa-suite">
+<div class="shc-hero rsa-hero">
 <div>
 <h1><?php esc_html_e( 'LS Redis and Memcached Object Cache', 'smart-hybrid-cache' ); ?></h1>
 <p><?php esc_html_e( 'Hybrid Redis and Memcached object caching with safe drop-in management, health checks, and admin controls.', 'smart-hybrid-cache' ); ?></p>
 </div>
 <span class="shc-version"><?php echo esc_html( SMART_HYBRID_CACHE_VERSION ); ?></span>
 </div>
+<hr class="wp-header-end">
 		<?php settings_errors( 'smart_hybrid_cache' ); ?>
 		<?php $this->render_redirect_notice(); ?>
 		<?php $this->render_cache_availability_notice( $status ); ?>

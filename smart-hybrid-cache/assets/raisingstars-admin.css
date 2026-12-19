@@ -1,0 +1,179 @@
+/* RaisingStars admin v1.0.0 | GPL-2.0-or-later | jomardyan/RaisingStars/design-system
+ * Apply rsa-suite only to the plugin's own page wrapper. */
+.rsa-suite {
+	--rsa-forest: #12382f;
+	--rsa-ink: #172f28;
+	--rsa-muted: #4a6057;
+	--rsa-line: #d7e1da;
+	--rsa-lime: #c8ef48;
+	--rsa-focus: #236449;
+	--rsa-soft: #edf4ee;
+	--rsa-paper: #fff;
+	--rsa-radius: 14px;
+	--rsa-gap: 16px;
+	color: var(--rsa-ink);
+	min-inline-size: 0;
+	max-inline-size: 88rem;
+	overflow-wrap: anywhere;
+}
+
+.rsa-suite :is(.rsa-hero, h1.rsa-title),
+.rsa-suite > h1:first-of-type {
+	box-sizing: border-box;
+	margin-block: 16px 20px;
+	padding: clamp(18px, 3vw, 36px);
+	border-radius: 16px;
+	background: var(--rsa-forest);
+	color: var(--rsa-paper);
+	font-size: clamp(24px, 2.4vw, 36px);
+	font-weight: 650;
+	line-height: 1.16;
+	letter-spacing: -0.025em;
+}
+
+.rsa-suite .rsa-hero h1 {
+	margin: 0;
+	padding: 0;
+	font: inherit;
+	color: inherit;
+}
+
+.rsa-suite .rsa-hero p {
+	font-size: 15px;
+	color: #dbeae2;
+	letter-spacing: normal;
+	font-weight: 400;
+}
+
+.rsa-suite :is(.rsa-hero, h1) > .dashicons {
+	color: var(--rsa-lime);
+	vertical-align: middle;
+}
+
+.rsa-suite :is(.rsa-panel, .card, .postbox) {
+	box-sizing: border-box;
+	min-inline-size: 0;
+	background: var(--rsa-paper);
+	border: 1px solid var(--rsa-line);
+	border-radius: var(--rsa-radius);
+	box-shadow: none;
+}
+
+.rsa-suite .rsa-panel {
+	padding: clamp(14px, 2vw, 22px);
+}
+
+.rsa-suite .rsa-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+	gap: var(--rsa-gap);
+}
+
+.rsa-suite :is(h2, h3, .form-table th) {
+	color: var(--rsa-ink);
+}
+
+.rsa-suite :is(p.description, .description) {
+	color: var(--rsa-muted);
+}
+
+.rsa-suite a:not([class]) {
+	color: var(--rsa-focus);
+	text-underline-offset: 0.15em;
+}
+
+.rsa-suite .nav-tab-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 6px;
+	background: var(--rsa-paper);
+	border: 1px solid var(--rsa-line);
+	border-radius: 10px;
+	margin-block-end: 16px;
+}
+
+.rsa-suite .nav-tab-wrapper .nav-tab {
+	float: none;
+	margin: 0;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--rsa-ink);
+	white-space: normal;
+	line-height: 1.5;
+}
+
+.rsa-suite .nav-tab-wrapper .nav-tab:is(:hover, .nav-tab-active, [aria-current="page"]) {
+	background: var(--rsa-soft);
+	color: var(--rsa-forest);
+	box-shadow: inset 0 -3px var(--rsa-focus);
+}
+
+.rsa-suite :is(input:not([type="checkbox"], [type="radio"]), select, textarea, .button) {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rsa-suite .button {
+	border-radius: 7px;
+	white-space: normal;
+}
+
+.rsa-suite .button:not(.button-primary, .button-danger, .button-destructive, .button-link-delete, .button-link, :disabled, .disabled) {
+	color: var(--rsa-forest);
+	border-color: var(--rsa-focus);
+	background: var(--rsa-paper);
+}
+
+.rsa-suite .button.button-primary:not(.button-danger, .button-destructive, .button-link-delete, :disabled, .disabled, [aria-disabled="true"]) {
+	background: var(--rsa-forest);
+	border-color: var(--rsa-forest);
+	color: var(--rsa-paper);
+	text-shadow: none;
+	box-shadow: none;
+}
+
+.rsa-suite .button.button-primary:not(.button-danger, .button-destructive, .button-link-delete, :disabled, .disabled, [aria-disabled="true"]):hover {
+	background: var(--rsa-focus);
+}
+
+.rsa-suite :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--rsa-focus);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px var(--rsa-paper);
+}
+
+.rsa-suite .rsa-scroll {
+	max-inline-size: 100%;
+	overflow-x: auto;
+}
+
+.rsa-suite table.widefat {
+	border-color: var(--rsa-line);
+	box-shadow: none;
+}
+
+.rsa-suite .widefat thead :is(th, td) {
+	background: var(--rsa-soft);
+	color: var(--rsa-ink);
+	border-color: var(--rsa-line);
+}
+
+@media (max-width: 782px) {
+	.rsa-suite .form-table :is(th, td) {
+		box-sizing: border-box;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.rsa-suite .nav-tab-wrapper .nav-tab {
+		flex: 1 1 auto;
+		text-align: center;
+	}
+
+	.rsa-suite .button {
+		height: auto;
+	}
+}
