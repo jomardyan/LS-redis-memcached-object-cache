@@ -32,7 +32,7 @@ Auto selects one backend when the drop-in is installed or settings are saved. It
 
 WordPress handles normal object invalidation. The optional full flush on post updates is disabled by default. Enabling it schedules one installation-wide flush at the end of a request that changes posts. Theme and plugin update flushes are configurable.
 
-= Privacy and external connections =
+== Privacy and external services ==
 
 This plugin has no telemetry, advertising, vendor API, or externally hosted scripts. It connects only to the cache server configured by the administrator. Cached values can contain personal data placed in the WordPress Object Cache API by WordPress, themes, and other plugins. The site operator controls the server, access permissions, retention, and any hosting provider agreement.
 
@@ -40,7 +40,7 @@ Redis credentials are stored in the WordPress options table with autoload disabl
 
 Diagnostics redact the Redis password. They can still contain hostnames, filesystem paths, configuration, and server-wide counters. Review the file before sharing it. Event logs retain up to 50 entries locally and can be disabled.
 
-= Source and support =
+== Source and support ==
 
 Source code, build instructions, issue tracking, and contribution guidance are available at https://github.com/jomardyan/LS-redis-memcached-object-cache . All runtime PHP, JavaScript, and CSS is included as readable source. No paid service is required.
 
@@ -94,8 +94,8 @@ The source repository stores screenshots in .wordpress-org. They are deployed to
 
 == Screenshots ==
 
-1. Settings overview showing the actual runtime cache state and engine controls.
-2. Cache behavior, expiry, cleanup, logging, and group configuration.
+1. Redis running with both PHP cache extensions available.
+2. Entry lifetime, key prefix and cache clearing rules.
 
 == Changelog ==
 

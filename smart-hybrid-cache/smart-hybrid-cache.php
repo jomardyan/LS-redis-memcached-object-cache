@@ -9,7 +9,6 @@
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author:      Smart Hybrid Cache Contributors
- * Author URI:  https://github.com/jomardyan/LS-redis-memcached-object-cache
  * License:     GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: smart-hybrid-cache
