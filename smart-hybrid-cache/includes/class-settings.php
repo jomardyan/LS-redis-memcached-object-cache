@@ -108,6 +108,8 @@ class Smart_Hybrid_Cache_Settings {
 	}
 
 	public static function update_options( array $options ): bool {
+		// An omitted password is not permission to send the previous secret to a new server.
+		$options['redis_password'] = $options['redis_password'] ?? '';
 		$options = wp_parse_args( $options, self::get_options() );
 		return self::update_shared_option( SMART_HYBRID_CACHE_OPTION, self::sanitize( $options ) );
 	}
@@ -130,8 +132,12 @@ class Smart_Hybrid_Cache_Settings {
 		$output['engine']     = in_array( $engine, self::ENGINES, true ) ? $engine : 'auto';
 		$output['redis_host'] = self::sanitize_host( (string) ( $input['redis_host'] ?? $current['redis_host'] ), $current['redis_host'] );
 		$output['redis_port'] = self::sanitize_port( $input['redis_port'] ?? $current['redis_port'], 6379 );
+		$output['redis_tls']  = self::sanitize_bool( $input['redis_tls'] ?? false );
+		$same_endpoint        = $output['redis_host'] === $current['redis_host']
+			&& $output['redis_port'] === (int) $current['redis_port']
+			&& $output['redis_tls'] === (bool) $current['redis_tls'];
 		// Settings API already unslashes input. Password bytes must not be sanitized.
-		$output['redis_password'] = (string) $current['redis_password'];
+		$output['redis_password'] = $same_endpoint ? (string) $current['redis_password'] : '';
 		if ( isset( $input['redis_password'] ) && '' !== (string) $input['redis_password'] ) {
 			$output['redis_password'] = (string) $input['redis_password'];
 		}
@@ -142,7 +148,6 @@ class Smart_Hybrid_Cache_Settings {
 		}
 		$output['redis_database']            = max( 0, min( 255, (int) ( $input['redis_database'] ?? $current['redis_database'] ) ) );
 		$output['redis_timeout']             = max( 0.1, min( 10, (float) ( $input['redis_timeout'] ?? $current['redis_timeout'] ) ) );
-		$output['redis_tls']                 = self::sanitize_bool( $input['redis_tls'] ?? false );
 		$output['redis_persistent']          = self::sanitize_bool( $input['redis_persistent'] ?? false );
 		$output['memcached_host']            = self::sanitize_host( (string) ( $input['memcached_host'] ?? $current['memcached_host'] ), $current['memcached_host'] );
 		$output['memcached_port']            = self::sanitize_port( $input['memcached_port'] ?? $current['memcached_port'], 11211 );

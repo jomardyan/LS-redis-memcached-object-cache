@@ -178,6 +178,10 @@ Smart_Hybrid_Cache_Settings::update_options( array( 'redis_password' => 'literal
 shc_same( 'literal<>&%2F\\secret"', Smart_Hybrid_Cache_Settings::get_options()['redis_password'], 'Literal password survives repeated sanitization' );
 Smart_Hybrid_Cache_Settings::update_options( array( 'redis_password' => '' ) );
 shc_same( 'literal<>&%2F\\secret"', Smart_Hybrid_Cache_Settings::get_options()['redis_password'], 'Blank password preserves saved value' );
+Smart_Hybrid_Cache_Settings::update_options( array( 'redis_port' => 6380 ) );
+shc_same( '', Smart_Hybrid_Cache_Settings::get_options()['redis_password'], 'A changed Redis endpoint never inherits a password' );
+Smart_Hybrid_Cache_Settings::update_options( array( 'redis_port' => 6379, 'redis_password' => 'replacement' ) );
+shc_same( 'replacement', Smart_Hybrid_Cache_Settings::get_options()['redis_password'], 'Accept a new password with the new endpoint' );
 Smart_Hybrid_Cache_Settings::update_options( array( 'clear_redis_password' => true ) );
 shc_same( '', Smart_Hybrid_Cache_Settings::get_options()['redis_password'], 'Explicit password clearing survives repeated sanitization' );
 Smart_Hybrid_Cache_Settings::update_options( array( 'redis_password' => '0' ) );

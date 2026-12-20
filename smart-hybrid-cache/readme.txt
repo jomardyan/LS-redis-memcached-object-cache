@@ -36,7 +36,7 @@ WordPress handles normal object invalidation. The optional full flush on post up
 
 This plugin has no telemetry, advertising, vendor API, or externally hosted scripts. It connects only to the cache server configured by the administrator. Cached values can contain personal data placed in the WordPress Object Cache API by WordPress, themes, and other plugins. The site operator controls the server, access permissions, retention, and any hosting provider agreement.
 
-Redis credentials are stored in the WordPress options table with autoload disabled and in the generated, access-guarded PHP object-cache.php file. The installer requests owner-only file permissions. Protect database backups and wp-content backups. Use only trusted cache servers and private networks. Remote Redis connections can use TLS. This version does not support Memcached SASL or TLS, Redis ACL usernames, Redis Cluster, or Sentinel.
+If you change the Redis host, port or TLS setting, enter a password for the new connection if required. A blank field preserves the password only for an unchanged connection. Redis credentials are stored in the WordPress options table with autoload disabled and in the generated, access-guarded PHP object-cache.php file. The installer requests owner-only file permissions. Protect database backups and wp-content backups. Use only trusted cache servers and private networks. Remote Redis connections can use TLS. This version does not support Memcached SASL or TLS, Redis ACL usernames, Redis Cluster, or Sentinel.
 
 Diagnostics redact the Redis password. They can still contain hostnames, filesystem paths, configuration, and server-wide counters. Review the file before sharing it. Event logs retain up to 50 entries locally and can be disabled.
 

@@ -873,7 +873,7 @@ sudo systemctl restart php8.2-fpm</code></pre>
 	}
 
 	private function password_row( string $key, string $label, mixed $value ): void {
-		printf( '<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input id="%1$s" class="regular-text" type="password" autocomplete="new-password" name="%3$s" value="%4$s" /></td></tr>', esc_attr( $key ), esc_html( $label ), esc_attr( $this->field_name( $key ) ), esc_attr( '' ) );
+		printf( '<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input id="%1$s" class="regular-text" type="password" autocomplete="new-password" name="%3$s" value="%4$s" aria-describedby="shc-password-hint" /><p id="shc-password-hint" class="description">%5$s</p></td></tr>', esc_attr( $key ), esc_html( $label ), esc_attr( $this->field_name( $key ) ), esc_attr( '' ), esc_html__( 'Changing the Redis host, port or TLS setting clears the saved password. Enter a password for the new connection if required.', 'smart-hybrid-cache' ) );
 		$this->checkbox_row( 'clear_redis_password', __( 'Clear saved Redis password', 'smart-hybrid-cache' ), false );
 	}
 
