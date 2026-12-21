@@ -1,5 +1,7 @@
 # Changelog
 
+Record each new feature under `Unreleased` in the same change that implements it. Use `Added`, `Changed` and `Fixed` as appropriate. At release, move the entries under the version and release date and start a fresh unreleased section.
+
 ## Unreleased
 
 - Rename the plugin display name to **LS Redis and Memcached Object Cache** across current source, UI, documentation and packaging metadata.
