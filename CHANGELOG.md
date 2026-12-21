@@ -4,6 +4,8 @@ Record each new feature under `Unreleased` in the same change that implements it
 
 ## Unreleased
 
+- Fixed admin keyboard focus on primary actions, disabled button styling and link contrast on dark headings with the RaisingStars admin stylesheet (31be35b). Refresh cached CSS after updating. No settings or data migration is required.
+
 - Rename the plugin display name to **LS Redis and Memcached Object Cache** across current source, UI, documentation and packaging metadata.
 - Preserve existing installed-plugin identifiers, settings, update URLs and legacy administration screen hooks. Proposed GitHub repository naming is documented in [BRANDING.md](BRANDING.md).
 

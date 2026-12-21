@@ -1,5 +1,5 @@
-/* RaisingStars admin v1.1.0 | GPL-2.0-or-later | jomardyan/RaisingStars/design-system
- * Apply rsa-suite only to the plugin's own page wrapper. */
+/* RaisingStars admin | Unreleased after v1.1.0 | GPL-2.0-or-later
+ * jomardyan/RaisingStars/design-system. Scope to the plugin's own page. */
 .rsa-suite {
 	--rsa-forest: #12382f;
 	--rsa-ink: #172f28;
@@ -9,20 +9,39 @@
 	--rsa-focus: #236449;
 	--rsa-soft: #edf4ee;
 	--rsa-paper: #fff;
+	--rsa-on-forest: #dbeae2;
+	--rsa-control: #70837a;
+	--rsa-success: #145633;
+	--rsa-success-bg: #e4f6e9;
+	--rsa-warning: #744000;
+	--rsa-warning-bg: #fff2d6;
+	--rsa-error: #912426;
+	--rsa-error-bg: #ffebeb;
+	--rsa-info: #144f78;
+	--rsa-info-bg: #e7f3ff;
 	--rsa-radius: 14px;
+	--rsa-radius-sm: 7px;
+	--rsa-space-xs: 4px;
+	--rsa-space-sm: 8px;
 	--rsa-gap: 16px;
+	--rsa-inset: clamp(14px, 2vw, 22px);
+	--rsa-target: 36px;
+	--rsa-small: 13px;
+	--rsa-body: 14px;
+	--rsa-heading: 18px;
 	color: var(--rsa-ink);
 	min-inline-size: 0;
 	max-inline-size: 88rem;
 	overflow-wrap: anywhere;
 }
 
+/* A direct page title or a compound heading with a short introduction. */
 .rsa-suite :is(.rsa-hero, h1.rsa-title),
 .rsa-suite > h1:first-of-type {
 	box-sizing: border-box;
-	margin-block: 16px 20px;
+	margin-block: var(--rsa-gap) 20px;
 	padding: clamp(18px, 3vw, 36px);
-	border-radius: 16px;
+	border-radius: var(--rsa-radius);
 	background: var(--rsa-forest);
 	color: var(--rsa-paper);
 	font-size: clamp(24px, 2.4vw, 36px);
@@ -39,8 +58,10 @@
 }
 
 .rsa-suite .rsa-hero p {
+	margin: var(--rsa-space-sm) 0 0;
 	font-size: 15px;
-	color: #dbeae2;
+	line-height: 1.5;
+	color: var(--rsa-on-forest);
 	letter-spacing: normal;
 	font-weight: 400;
 }
@@ -50,6 +71,21 @@
 	vertical-align: middle;
 }
 
+/* Preserve heading artwork, including the plugin's existing inline icon. */
+.rsa-suite h1:not(:has(.dashicons, svg, img, [class*="__icon"]))::before {
+	content: "";
+	display: inline-block;
+	flex: 0 0 auto;
+	inline-size: 1em;
+	block-size: 1em;
+	margin-inline-end: 0.35em;
+	vertical-align: -0.13em;
+	background-color: var(--rsa-lime);
+	-webkit-mask: url(raisingstars-icon.svg) center / contain no-repeat;
+	mask: url(raisingstars-icon.svg) center / contain no-repeat;
+}
+
+/* Layout primitives work inside narrow metaboxes as well as full pages. */
 .rsa-suite :is(.rsa-panel, .card, .postbox) {
 	box-sizing: border-box;
 	min-inline-size: 0;
@@ -60,17 +96,46 @@
 }
 
 .rsa-suite .rsa-panel {
-	padding: clamp(14px, 2vw, 22px);
+	padding: var(--rsa-inset);
 }
 
-.rsa-suite .rsa-grid {
+.rsa-suite :is(.rsa-stack, .rsa-grid, .rsa-stats, .rsa-field):not([hidden]) {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--rsa-gap);
+}
+
+.rsa-suite .rsa-grid:not([hidden]) {
+	grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+
+.rsa-suite :is(.rsa-stack, .rsa-field) > :where(h2, h3, p, dl, fieldset) {
+	margin-block: 0;
+}
+
+.rsa-suite :is(.rsa-toolbar, .rsa-actions):not([hidden]) {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--rsa-space-sm);
+}
+
+.rsa-suite .rsa-toolbar {
+	justify-content: space-between;
+}
+
+.rsa-suite :is(.rsa-toolbar, .rsa-actions, .rsa-grid, .rsa-stack) > * {
+	min-inline-size: 0;
 }
 
 .rsa-suite :is(h2, h3, .form-table th) {
 	color: var(--rsa-ink);
+}
+
+.rsa-suite .rsa-panel > h2 {
+	margin-block-start: 0;
+	font-size: var(--rsa-heading);
+	line-height: 1.35;
 }
 
 .rsa-suite :is(p.description, .description) {
@@ -79,73 +144,272 @@
 
 .rsa-suite a:not([class]) {
 	color: var(--rsa-focus);
+	text-decoration: underline;
 	text-underline-offset: 0.15em;
 }
 
-.rsa-suite .nav-tab-wrapper {
+.rsa-suite a:not([class]):hover {
+	text-decoration-thickness: 2px;
+}
+
+.rsa-suite :is(.rsa-hero, h1) a:not([class]) {
+	color: var(--rsa-lime);
+}
+
+/* Keep navigation in document order. Only the current link has a rule. */
+.rsa-suite .nav-tab-wrapper:not([hidden]) {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 4px;
+	gap: var(--rsa-space-xs);
 	padding: 6px;
 	background: var(--rsa-paper);
 	border: 1px solid var(--rsa-line);
-	border-radius: 10px;
-	margin-block-end: 16px;
+	border-radius: var(--rsa-radius);
+	margin-block-end: var(--rsa-gap);
 }
 
 .rsa-suite .nav-tab-wrapper .nav-tab {
 	float: none;
+	box-sizing: border-box;
+	max-inline-size: 100%;
+	min-block-size: var(--rsa-target);
 	margin: 0;
-	padding: 8px 12px;
+	padding: var(--rsa-space-sm) 12px;
 	border: 0;
-	border-radius: 6px;
+	border-radius: var(--rsa-radius-sm);
 	background: transparent;
 	color: var(--rsa-ink);
 	white-space: normal;
+	font-size: var(--rsa-body);
 	line-height: 1.5;
+	text-decoration: none;
 }
 
-.rsa-suite .nav-tab-wrapper .nav-tab:is(:hover, .nav-tab-active, [aria-current="page"]) {
+.rsa-suite .nav-tab-wrapper .nav-tab:hover {
+	background: var(--rsa-soft);
+}
+
+.rsa-suite .nav-tab-wrapper .nav-tab:is(.nav-tab-active, [aria-current="page"]) {
 	background: var(--rsa-soft);
 	color: var(--rsa-forest);
-	box-shadow: inset 0 -3px var(--rsa-focus);
+	font-weight: 600;
+	text-decoration: underline 2px;
+	text-underline-offset: 0.3em;
 }
 
+/* Native WordPress controls retain link, destructive and disabled states. */
 .rsa-suite :is(input:not([type="checkbox"], [type="radio"]), select, textarea, .button) {
 	box-sizing: border-box;
 	max-width: 100%;
 }
 
 .rsa-suite .button {
-	border-radius: 7px;
+	border-radius: var(--rsa-radius-sm);
 	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
-.rsa-suite .button:not(.button-primary, .button-danger, .button-destructive, .button-link-delete, .button-link, :disabled, .disabled) {
+.rsa-suite :is(.rsa-actions, .rsa-toolbar) .button:where(:not(.button-link, .button-link-delete, [hidden])) {
+	display: inline-block;
+	min-block-size: var(--rsa-target);
+	height: auto;
+	margin: 0;
+	padding: 7px 14px;
+	font-size: var(--rsa-body);
+	line-height: 1.45;
+	text-align: center;
+	text-decoration: none;
+	border-style: solid;
+	border-width: 1px;
+}
+
+.rsa-suite .button:not(.button-primary, .button-danger, .button-destructive, .button-link-delete, .button-link, :disabled, .disabled, [aria-disabled="true"]) {
 	color: var(--rsa-forest);
 	border-color: var(--rsa-focus);
 	background: var(--rsa-paper);
 }
 
-.rsa-suite .button.button-primary:not(.button-danger, .button-destructive, .button-link-delete, :disabled, .disabled, [aria-disabled="true"]) {
+.rsa-suite .button:not(.button-primary, .button-danger, .button-destructive, .button-link-delete, .button-link, :disabled, .disabled, [aria-disabled="true"]):hover {
+	background: var(--rsa-soft);
+}
+
+.rsa-suite .button.button-primary:not(.button-danger, .button-destructive, .button-link-delete, .button-link, :disabled, .disabled, [aria-disabled="true"]) {
 	background: var(--rsa-forest);
 	border-color: var(--rsa-forest);
 	color: var(--rsa-paper);
 	text-shadow: none;
-	box-shadow: none;
 }
 
-.rsa-suite .button.button-primary:not(.button-danger, .button-destructive, .button-link-delete, :disabled, .disabled, [aria-disabled="true"]):hover {
+.rsa-suite .button.button-primary:not(.button-danger, .button-destructive, .button-link-delete, .button-link, :disabled, .disabled, [aria-disabled="true"]):hover {
 	background: var(--rsa-focus);
 }
 
-.rsa-suite :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-	outline: 3px solid var(--rsa-focus);
-	outline-offset: 2px;
-	box-shadow: 0 0 0 2px var(--rsa-paper);
+.rsa-suite .button:is(:disabled, .disabled, [aria-disabled="true"]):not(.button-link, .button-link-delete) {
+	color: var(--rsa-muted);
+	background: var(--rsa-soft);
+	border-color: var(--rsa-line);
+	cursor: not-allowed;
 }
 
+/* Opt in with a field wrapper. Never restyle hidden inputs or custom widgets. */
+.rsa-suite .rsa-field:not([hidden]) {
+	align-content: start;
+	gap: var(--rsa-space-sm);
+}
+
+.rsa-suite .rsa-field > label {
+	font-size: var(--rsa-body);
+	font-weight: 600;
+}
+
+.rsa-suite .rsa-field > :is(input:where(:not([type]), [type="text"], [type="search"], [type="email"], [type="url"], [type="tel"], [type="password"], [type="number"], [type="date"]), select, textarea) {
+	min-inline-size: 0;
+	inline-size: 100%;
+	min-block-size: var(--rsa-target);
+	margin: 0;
+	padding-block: 6px;
+	padding-inline-start: 10px;
+	border: 1px solid var(--rsa-control);
+	border-radius: var(--rsa-radius-sm);
+	background-color: var(--rsa-paper);
+	color: var(--rsa-ink);
+	font-size: var(--rsa-body);
+	line-height: 1.5;
+	font-family: inherit;
+}
+
+.rsa-suite .rsa-field > textarea {
+	min-block-size: 7em;
+	resize: vertical;
+}
+
+.rsa-suite .rsa-field > :is(input, select, textarea):is(:disabled, [readonly]) {
+	background-color: var(--rsa-soft);
+	color: var(--rsa-muted);
+}
+
+.rsa-suite .rsa-field > [aria-invalid="true"] {
+	border-color: var(--rsa-error);
+}
+
+.rsa-suite .rsa-field :is(.description, .rsa-error) {
+	font-size: var(--rsa-small);
+	line-height: 1.5;
+}
+
+.rsa-suite .rsa-error {
+	color: var(--rsa-error);
+	font-weight: 600;
+}
+
+.rsa-suite .rsa-check:not([hidden]) {
+	display: flex;
+	gap: var(--rsa-space-sm);
+	align-items: baseline;
+	min-block-size: var(--rsa-target);
+	line-height: 1.5;
+}
+
+.rsa-suite .rsa-check > input {
+	flex: none;
+	margin: 0;
+	accent-color: var(--rsa-focus);
+}
+
+/* Summary values, feedback and long-running tasks. */
+.rsa-suite .rsa-stats:not([hidden]) {
+	grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+	margin: 0;
+}
+
+.rsa-suite .rsa-stats dt {
+	color: var(--rsa-muted);
+	font-size: var(--rsa-body);
+}
+
+.rsa-suite .rsa-stats dd {
+	margin: var(--rsa-space-xs) 0 0;
+	font-size: clamp(24px, 2vw, 32px);
+	font-weight: 650;
+	line-height: 1.25;
+	font-variant-numeric: tabular-nums;
+}
+
+.rsa-suite :is(.rsa-status, .rsa-message) {
+	--rsa-tone: var(--rsa-muted);
+	--rsa-tint: var(--rsa-soft);
+	box-sizing: border-box;
+	max-inline-size: 100%;
+	background: var(--rsa-tint);
+	color: var(--rsa-tone);
+	line-height: 1.5;
+}
+
+.rsa-suite :is(.rsa-status, .rsa-message)[data-tone="success"] {
+	--rsa-tone: var(--rsa-success);
+	--rsa-tint: var(--rsa-success-bg);
+}
+
+.rsa-suite :is(.rsa-status, .rsa-message)[data-tone="warning"] {
+	--rsa-tone: var(--rsa-warning);
+	--rsa-tint: var(--rsa-warning-bg);
+}
+
+.rsa-suite :is(.rsa-status, .rsa-message)[data-tone="error"] {
+	--rsa-tone: var(--rsa-error);
+	--rsa-tint: var(--rsa-error-bg);
+}
+
+.rsa-suite :is(.rsa-status, .rsa-message)[data-tone="info"] {
+	--rsa-tone: var(--rsa-info);
+	--rsa-tint: var(--rsa-info-bg);
+}
+
+.rsa-suite .rsa-status:not([hidden]) {
+	display: inline-block;
+	border-radius: var(--rsa-radius-sm);
+	padding: 2px var(--rsa-space-sm);
+	font-size: var(--rsa-small);
+	font-weight: 600;
+	white-space: normal;
+}
+
+.rsa-suite .rsa-message {
+	border-inline-start: 4px solid;
+	border-radius: var(--rsa-radius-sm);
+	padding: 12px var(--rsa-gap);
+	font-size: var(--rsa-body);
+}
+
+.rsa-suite .rsa-message a:not([class]) {
+	color: inherit;
+}
+
+.rsa-suite .rsa-empty {
+	padding: var(--rsa-inset);
+	border: 1px dashed var(--rsa-control);
+	border-radius: var(--rsa-radius-sm);
+	text-align: center;
+	color: var(--rsa-muted);
+}
+
+.rsa-suite .rsa-progress {
+	inline-size: 100%;
+	max-inline-size: 100%;
+	block-size: 12px;
+	accent-color: var(--rsa-focus);
+}
+
+.rsa-suite .rsa-details > summary {
+	padding-block: var(--rsa-space-sm);
+	color: var(--rsa-forest);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* Only an explicitly marked data table gets a minimum width. */
 .rsa-suite .rsa-scroll {
+	min-inline-size: 0;
 	max-inline-size: 100%;
 	overflow-x: auto;
 }
@@ -161,7 +425,53 @@
 	border-color: var(--rsa-line);
 }
 
+.rsa-suite .rsa-scroll > .rsa-table {
+	min-inline-size: 36rem;
+	inline-size: 100%;
+	border-collapse: collapse;
+	font-size: var(--rsa-body);
+	line-height: 1.5;
+}
+
+.rsa-suite .rsa-table :is(th, td, caption) {
+	padding: 10px 12px;
+	text-align: start;
+	vertical-align: middle;
+	border-block-end: 1px solid var(--rsa-line);
+}
+
+.rsa-suite .rsa-table caption {
+	color: var(--rsa-muted);
+}
+
+.rsa-suite .rsa-table .rsa-number {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.rsa-suite .rsa-table tbody tr:is(:hover, :focus-within) {
+	background: var(--rsa-soft);
+}
+
+/* Leave room around the focused control, including under the admin bar. */
+.rsa-suite :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--rsa-focus);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px var(--rsa-paper);
+	scroll-margin-block: 4rem 1rem;
+}
+
+.rsa-suite :is(.rsa-hero, h1) a:focus-visible {
+	outline-color: var(--rsa-lime);
+	box-shadow: none;
+}
+
 @media (max-width: 782px) {
+
+	.rsa-suite {
+		--rsa-target: 44px;
+	}
+
 	.rsa-suite .form-table :is(th, td) {
 		box-sizing: border-box;
 		min-width: 0;
@@ -176,18 +486,32 @@
 	.rsa-suite .button {
 		height: auto;
 	}
+
+	.rsa-suite .rsa-field > :is(input, select, textarea) {
+		font-size: 16px;
+	}
 }
 
-/* Decorative local glyph. Keep native page-specific artwork when supplied. */
-.rsa-suite h1:not(:has(.dashicons, svg, img, [class*="__icon"]))::before {
-	content: "";
-	display: inline-block;
-	flex: 0 0 auto;
-	inline-size: 1em;
-	block-size: 1em;
-	margin-inline-end: 0.35em;
-	vertical-align: -0.13em;
-	background-color: var(--rsa-lime);
-	-webkit-mask: url("raisingstars-icon.svg") center / contain no-repeat;
-	mask: url("raisingstars-icon.svg") center / contain no-repeat;
+@media (prefers-reduced-motion: reduce) {
+
+	.rsa-suite :is(.button, .nav-tab, .rsa-field > input, .rsa-field > select, .rsa-field > textarea) {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+
+	.rsa-suite :is(.rsa-status, .rsa-empty, .rsa-panel, .rsa-hero) {
+		border: 1px solid CanvasText;
+	}
+
+	.rsa-suite :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+		outline-color: Highlight;
+		box-shadow: none;
+	}
+
+	.rsa-suite h1::before {
+		background-color: CanvasText;
+		forced-color-adjust: none;
+	}
 }

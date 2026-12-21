@@ -86,3 +86,9 @@ Prepare the changelog and upgrade notice for the target version before using `ma
 Report reproducible, non-sensitive problems through [GitHub issues](https://github.com/jomardyan/LS-redis-memcached-object-cache/issues). See [SECURITY.md](SECURITY.md) for private reporting and [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance.
 
 Copyright (c) 2026 Hayk Jomardyan - Lolisoft. See [COPYRIGHT.md](COPYRIGHT.md) for existing licenses and third-party notices.
+
+## Admin stylesheet maintenance
+
+This plugin ships the [RaisingStars admin kit at 31be35b](https://github.com/jomardyan/RaisingStars/tree/31be35bb778d54ae14a08e75b2faab40781bcd3d/design-system) locally in [`smart-hybrid-cache/assets/raisingstars-admin.css`](smart-hybrid-cache/assets/raisingstars-admin.css). Keep `raisingstars-icon.svg` beside each stylesheet. The shared rules apply inside `.rsa-suite`. Keep plugin-specific styles separate.
+
+Check the packaged CSS with `sha256sum` against `ab314dfff0c90585b082b6bea729785d3ffea367133e60f4c1109ecf60a31932`. After updating, refresh cached admin assets and check keyboard focus, disabled buttons, the active tab and long labels at 320px and desktop widths. If the previous styles persist, purge the asset cache and reload the page. To roll back, restore the stylesheet and corresponding local assets from `ed8840d03325`. No database changes are needed.
