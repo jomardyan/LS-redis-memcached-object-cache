@@ -6,6 +6,8 @@ Version 1.2.2 requires WordPress 6.0+ and PHP 8.0+.
 
 > **Licensing hold.** The plugin header and directory readme specify GPL-3.0-or-later, while [LICENSE](LICENSE) contains the GNU Affero GPL v3. The copyright owner must resolve the [discrepancy](WORDPRESS-DIRECTORY.md#licensing-hold) before distribution or WordPress.org submission.
 
+[Review cache settings and requirements](https://lolisoft.eu/en/plugins/hybrid-cache/?utm_source=github&utm_medium=referral&utm_campaign=ls_plugins&utm_content=hybrid-cache_en) · [Opis wtyczki po polsku](https://lolisoft.eu/plugins/hybrid-cache/?utm_source=github&utm_medium=referral&utm_campaign=ls_plugins&utm_content=hybrid-cache_pl)
+
 ## Install and verify
 
 1. Ask your host for a Redis server and `ext-redis`, or a Memcached server and `ext-memcached`. Check the PHP runtime serving WordPress. The CLI can load different extensions.
