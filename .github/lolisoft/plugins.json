@@ -1,0 +1,11 @@
+[
+  {
+    "entry": "smart-hybrid-cache/smart-hybrid-cache.php",
+    "slug": "smart-hybrid-cache",
+    "archive": "release/smart-hybrid-cache-{version}.zip",
+    "constant": "SMART_HYBRID_CACHE_VERSION",
+    "required": [
+      "assets/raisingstars-admin.css"
+    ]
+  }
+]
